@@ -1,112 +1,133 @@
-# MarinerOS — Linux Interface Explorer
+<div align="center">
 
-> **“Coba tampilan Linux apa pun langsung dari browser, sebelum memutuskan memakainya.”**
+# 🏴‍☠️ MarinerOS — Linux Interface Explorer
 
-**MarinerOS** adalah aplikasi web statis interaktif yang memungkinkan pengguna mencoba antarmuka berbagai distro Linux populer langsung dari browser — tanpa Live USB, tanpa instalasi, dan tanpa Virtual Machine.
+**“Coba tampilan Linux apa pun langsung dari browser, sebelum memutuskan memakainya.”**
 
-Pengguna pertama kali masuk ke desktop netral **MarinerOS** (dibangun dari desain `linux-interface.svg`), lalu dapat mengklik ikon distro mana saja untuk merasakan tata letak panel, launcher, tema ikon, aplikasi inti, terminal, hingga mini-game bertema masing-masing distro.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
+<br />
+
+<img src="docs/screenshots/01-marineros-home.png" alt="MarinerOS Home Desktop" width="100%" />
+
+</div>
 
 ---
 
-## Tech Stack
+## Tentang Proyek
 
-| Kategori | Teknologi | Versi / Peran |
-| --- | --- | --- |
-| **UI Framework** | React + TypeScript | React 19 + TypeScript 5.8 untuk komponen antarmuka & type safety |
-| **Build Tool** | Vite | Vite 6 untuk dev server HMR cepat & production bundle ringan |
-| **Styling** | Tailwind CSS v4 | `@tailwindcss/vite` untuk styling responsif, glassmorphism, dan animasi |
-| **State Management** | Zustand | State global ringan untuk window manager, distro aktif, workspace, tema, dan notifikasi |
-| **Ikon UI** | Lucide React + Custom SVG | Ikon antarmuka sistem + logo SVG kustom untuk 7 distro Linux |
-| **Tipografi** | Plus Jakarta Sans, Inter, JetBrains Mono | Sans-serif geometris untuk UI & monospace untuk Terminal / Polybar / i3 |
-| **Hosting Target** | Vercel (Static SPA) | Tanpa backend, 100% berjalan di sisi klien (browser) |
+**MarinerOS** adalah proyek open source berbasis web statis yang memungkinkan siapa saja menjelajahi dan merasakan antarmuka berbagai distro Linux populer langsung dari browser — **tanpa Live USB, tanpa instalasi, dan tanpa Virtual Machine**.
+
+Pengguna pertama kali masuk ke desktop netral **MarinerOS** lengkap dengan pencarian cepat, panduan *bubble spotlight tour*, dan panel edukasi spesifikasi distro. Saat ikon distro diklik, antarmuka distro terkait langsung tampil lengkap dengan tata letak panel/dock asli, tema ikon, aplikasi inti, terminal simulasi (`neofetch`, `ls`, `cd`, `cat`, dll.), serta mini-game bertema masing-masing distro.
+
+---
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/02-ubuntu-gnome.png" alt="Ubuntu GNOME" />
+      <p align="center"><strong>Ubuntu — GNOME (Yaru)</strong><br /><sub>Left Dock, Activities, &amp; Terminal <code>neofetch</code></sub></p>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/03-mint-cinnamon.png" alt="Linux Mint Cinnamon" />
+      <p align="center"><strong>Linux Mint — Cinnamon</strong><br /><sub>Panel bawah &amp; 3-column Cinnamon Menu</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/04-kali-xfce.png" alt="Kali Linux Xfce" />
+      <p align="center"><strong>Kali Linux — Xfce</strong><br /><sub>Whisker Security Tools Menu &amp; Kali 2-line Prompt</sub></p>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/05-elementary-pantheon.png" alt="elementary OS Pantheon" />
+      <p align="center"><strong>elementary OS — Pantheon</strong><br /><sub>Wingpanel, Plank Dock ala macOS, &amp; Pantheon Zen Memory</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">
+      <p align="center">
+        <img src="docs/screenshots/06-arch-i3.png" alt="Arch Linux i3wm" width="80%" />
+        <br />
+        <strong>Arch Linux — i3 Tiling WM</strong><br />
+        <sub>Polybar, Workspace 1–4, Rofi Launcher, &amp; Auto-Tiling Windows</sub>
+      </p>
+    </td>
+  </tr>
+</table>
 
 ---
 
 ## Fitur Utama
 
 ### 1. Halaman Utama MarinerOS
-- **Desain autentik dari SVG**: Wallpaper abu-gelap kebiruan dengan watermark Tux, jam real-time di tengah atas, 3 ikon status interaktif di kanan atas, search bar pill, grid ikon distro, dan dock bawah (`#50585A`).
-- **Pencarian cepat**: Filter distro berdasarkan nama, Desktop Environment (`GNOME`, `KDE`, `Xfce`, `Cinnamon`, `Pantheon`, `i3`), atau gaya (`Windows`, `macOS`, `tiling`). Tekan `Enter` untuk langsung boot ke hasil teratas.
-- **Panduan Bubble Interaktif (First-Visit Tour)**: Spotlight tour 5 langkah khusus pada halaman MarinerOS saat kunjungan pertama (bisa **Lewati**, **Kembali**, **Lanjut**, atau diulang kapan saja dari menu status kanan atas).
-- **Edukasi & Perbandingan Distro**: Ikon **Info Distro** dan tombol `i` di tiap distro menampilkan sejarah singkat, kebutuhan RAM & penyimpanan minimum, package manager, basis distro, serta rekomendasi kecocokan pengguna.
-- **Dock Distro Populer**: Akses cepat ke Ubuntu, Linux Mint, Kali Linux, dan Arch Linux langsung dari dock bawah.
-- **Responsif**: Mendukung layar desktop, tablet, dan ponsel.
+- **Desain Desktop Netral**: Wallpaper Tux gelap kebiruan, jam real-time, 3 ikon status interaktif, search bar pill, grid ikon ala macOS Launchpad, dan dock bawah (`#50585A`).
+- **Panduan Bubble Interaktif (First-Visit Tour)**: Spotlight tour 5 langkah khusus pada halaman MarinerOS saat kunjungan pertama (bisa **Lewati**, **Kembali**, **Lanjut**, atau diulang dari menu status).
+- **Dynamic `<head>` Title & Favicon**: Favicon bajak laut untuk MarinerOS, serta title dan favicon SVG yang otomatis berubah mengikuti distro yang sedang dibuka.
+- **Edukasi & Perbandingan Distro**: Ikon **Info Distro** menampilkan sejarah singkat, kebutuhan RAM & penyimpanan minimum, package manager, basis distro, serta rekomendasi kecocokan pengguna.
+- **Responsif**: Mendukung layar desktop, tablet, dan mobile.
 
-### 2. 7 Simulasi Distro Linux Autentik
-Setiap distro memiliki **wallpaper khas**, **tema ikon tersendiri**, **panel/dock**, dan **gaya launcher** sesuai distro aslinya:
+### 2. 7 Simulasi Distro Linux & Mini-Game Eksklusif
 
 | Distro | Desktop Environment | Tampilan & Perilaku Khas | Mini-Game Eksklusif |
 | --- | --- | --- | --- |
-| **Ubuntu** | GNOME (Yaru) | Top bar `#1d1d1d`, dock vertikal kiri + Trash + tombol 9-dot Show Applications, Activities overview, folder `Home` kanan bawah | **Jellyfish Dash** (Arcade Canvas) |
-| **Linux Mint** | Cinnamon (Mint-Y) | Panel bawah `#262626`, Update Shield di tray, ikon desktop kiri atas, dan **Menu Cinnamon 3 kolom** (rail favorit/daya, kategori, daftar aplikasi) | **Mint Leaf Snake** (Classic Snake) |
-| **Kubuntu** | KDE Plasma 6 (Breeze) | Floating panel bawah, **Kickoff Launcher** (`Applications` & `Places`), widget jam transparan di desktop | **Plasma Circuit** (5×5 Lights-Out Puzzle) |
-| **Kali Linux** | Xfce (Flat-Remix-Blue) | Top panel dengan switcher workspace `1–4`, mini bar CPU, `eth0`, **Whisker Menu** kategori security tools (`nmap`, `wireshark`, `burpsuite`, dll.), prompt terminal 2-baris | **Cyber Breach** (4-Digit Firewall PIN Cracker) |
-| **Zorin OS** | Zorin Desktop (Windows-style) | Taskbar bawah ala Windows + **Start Menu 2 kolom** dengan search, Places, dan Zorin Appearance | **Zorin Tiles 2048** (Sliding 2048) |
-| **elementary OS** | Pantheon | Top Wingpanel transparan, **Slingshot Applications**, dan **Plank Dock** frosted glass dengan efek hover zoom ala macOS | **Pantheon Zen Memory** (4×4 Memory Card) |
-| **Arch Linux** | i3 (Tiling WM) | **Polybar** atas dengan workspace bernama (`1:term`–`4:sys`), **Rofi** launcher (`Alt+D`), dan jendela tersusun otomatis (**auto-tiling**) | **Pacman Speed Typer** (30s Terminal Typing Challenge) |
+| **Ubuntu** | GNOME (Yaru) | Top bar `#1d1d1d`, dock vertikal kiri + Trash + 9-dot Show Applications, Activities overview, folder `Home` kanan bawah | **Jellyfish Dash** (Arcade Canvas) |
+| **Linux Mint** | Cinnamon (Mint-Y) | Panel bawah `#262626`, Update Shield, ikon desktop kiri atas, dan **Menu Cinnamon 3 kolom** | **Mint Leaf Snake** (Classic Snake) |
+| **Kubuntu** | KDE Plasma 6 (Breeze) | Floating panel bawah, **Kickoff Launcher** (`Applications` & `Places`), widget jam transparan | **Plasma Circuit** (5×5 Lights-Out Puzzle) |
+| **Kali Linux** | Xfce (Flat-Remix-Blue) | Top panel dengan switcher workspace `1–4`, mini bar CPU, `eth0`, **Whisker Menu** security tools, prompt 2-baris | **Cyber Breach** (4-Digit Firewall PIN Cracker) |
+| **Zorin OS** | Zorin Desktop | Taskbar bawah ala Windows + **Start Menu 2 kolom** dengan search, Places, dan Zorin Appearance | **Zorin Tiles 2048** (Sliding 2048) |
+| **elementary OS** | Pantheon | Top Wingpanel transparan, **Slingshot Applications**, dan **Plank Dock** frosted glass ala macOS | **Pantheon Zen Memory** (4×4 Memory Card) |
+| **Arch Linux** | i3 (Tiling WM) | **Polybar** atas dengan workspace bernama (`1:term`–`4:sys`), **Rofi** launcher (`Alt+D`), dan jendela **auto-tiling** | **Pacman Speed Typer** (30s Terminal Typing Challenge) |
 
 ### 3. Kerangka Bersama & Aplikasi Inti
-- **Transisi Boot**: Animasi splash screen singkat (`~0,85 detik`) dengan logo dan warna aksen distro.
 - **Window Manager**: Buka, tutup, minimize, maximize, drag (mouse & sentuh), fokus z-index, serta layout **auto-tiling** khusus Arch i3.
-- **Terminal Emulator**: Mendukung perintah `help`, `ls`, `cd`, `pwd`, `cat`, `mkdir`, `touch`, `whoami`, `uname -a`, `neofetch` (dengan ASCII art per distro), `date`, `echo`, `clear`, `exit`, plus riwayat perintah (`↑`/`↓`).
-- **File Manager Virtual**: Navigasi folder (`Home`, `Desktop`, `Documents`, `Downloads`, `Pictures`), breadcrumb, dan pratinjau isi file.
-- **Pengaturan (Settings)**: Ganti wallpaper (termasuk wallpaper bawaan & alternatif), toggle **Mode Terang / Gelap**, dan salin tautan distro.
-- **Browser Mock, Catatan (Text Editor), dan Info Distro (About System)**.
-- **Deep Link & Navigasi Cepat**: URL hash langsung per distro (`/#ubuntu`, `/#mint`, `/#kubuntu`, `/#kali`, `/#zorin`, `/#elementary`, `/#arch`), tombol mengambang **Kembali ke MarinerOS**, serta pintasan keyboard `Esc`.
+- **Terminal Emulator**: Mendukung `help`, `ls`, `cd`, `pwd`, `cat`, `mkdir`, `touch`, `whoami`, `uname -a`, `neofetch` (dengan ASCII art per distro), `date`, `echo`, `clear`, `exit`, plus riwayat perintah (`↑`/`↓`).
+- **File Manager Virtual**: Navigasi folder (`Home`, `Desktop`, `Documents`, `Downloads`, `Pictures`), breadcrumb, dan pratinjau file.
+- **Pengaturan (Settings)**: Ganti wallpaper, toggle **Mode Terang / Gelap**, dan salin deep link distro.
+- **Browser Mock, Catatan (Text Editor), & Info Distro (About System)**.
+- **Deep Link Hash URL**: Akses langsung ke tiap distro via `/#ubuntu`, `/#mint`, `/#kubuntu`, `/#kali`, `/#zorin`, `/#elementary`, `/#arch`.
 
 ---
 
-## Struktur Proyek & Penjelasan Komponen
+## Tech Stack
+
+| Kategori | Teknologi | Peran |
+| --- | --- | --- |
+| **UI Framework** | React 19 + TypeScript 5.8 | Komponen UI modular & type safety |
+| **Build Tool** | Vite 6 | Dev server HMR super cepat & production bundle ringan |
+| **Styling** | Tailwind CSS v4 | Responsive layout, glassmorphism, dan animasi halus |
+| **State Management** | Zustand | State ringan untuk window manager, distro aktif, tema, workspace, & toast |
+| **Ikon** | Lucide React + Custom SVG | Ikon antarmuka sistem + logo & favicon SVG 7 distro |
+| **Deployment** | Vercel (Static SPA) | Tanpa backend, berjalan penuh di browser |
+
+---
+
+## Struktur Proyek
 
 ```text
 linux-interface/
-├── public/assets/
-│   ├── mariner-wallpaper.png       # Wallpaper Tux diekstrak dari linux-interface.svg
-│   ├── status-icon-[1-3].png       # Ikon status top-right dari SVG
-│   └── wallpapers/                 # 7 wallpaper khas untuk masing-masing distro
+├── docs/screenshots/               # Screenshot resmi untuk dokumentasi
+├── public/
+│   ├── favicon.svg                 # Favicon bajak laut (MarinerOS)
+│   └── assets/                     # Wallpaper MarinerOS, ikon status, & 7 wallpaper distro
 ├── src/
-│   ├── App.tsx                     # Root app, sinkronisasi hash URL (#ubuntu, dst.) & transisi boot
-│   ├── main.tsx                    # Entry point React
-│   ├── index.css                   # Konfigurasi Tailwind v4, font, animasi boot & window
-│   ├── types/
-│   │   └── distro.ts               # Definisi tipe TypeScript (DistroConfig, WindowInstance, AppId, dll.)
-│   ├── store/
-│   │   └── useOSStore.ts           # Zustand store: distro aktif, window manager, workspace, tema, toast
-│   ├── distros/
-│   │   ├── registry.ts             # Konfigurasi data-driven untuk 7 distro (tema, neofetch, edukasi, apps)
-│   │   └── icons.tsx               # Logo SVG kustom 7 distro & ikon Info Distro
-│   ├── home/
-│   │   ├── MarinerHome.tsx         # Halaman utama MarinerOS (top bar, search, grid ikon, dock)
-│   │   ├── MarinerTour.tsx         # Bubble spotlight onboarding tour khusus MarinerOS
-│   │   └── DistroInfoModal.tsx     # Modal edukasi & perbandingan spesifikasi 7 distro
-│   ├── shell/
-│   │   ├── DistroDesktop.tsx       # Container desktop distro, pintasan keyboard (Esc, Alt+...), tombol kembali
-│   │   ├── ShellChrome.tsx         # Router shell berdasarkan layout distro
-│   │   ├── UbuntuShell.tsx         # GNOME top bar, Yaru left dock, Activities overview
-│   │   ├── MintShell.tsx           # Cinnamon bottom panel, 3-column Mint Menu, desktop icons
-│   │   ├── KubuntuShell.tsx        # Plasma 6 floating panel, Kickoff launcher, desktop clock widget
-│   │   ├── KaliShell.tsx           # Xfce top panel, workspace switcher, Kali Whisker Menu
-│   │   ├── ZorinShell.tsx          # Windows-style taskbar & 2-column Zorin Start Menu
-│   │   ├── ElementaryShell.tsx     # Wingpanel, Slingshot popover, Plank frosted dock
-│   │   └── ArchShell.tsx           # Polybar status bar, workspace 1–4, Rofi fuzzy launcher
-│   └── core/
-│       ├── WindowManager.tsx       # Floating window manager + Arch i3 auto-tiling layout
-│       ├── AppIcon.tsx             # Tema ikon aplikasi yang menyesuaikan gaya tiap distro
-│       ├── BootSplash.tsx          # Layar transisi boot distro
-│       ├── ToastContainer.tsx      # Notifikasi toast mengambang
-│       ├── useClock.ts             # Hook jam real-time format Indonesia
-│       ├── vfs.ts                  # Virtual File System di memori (berbagi struktur Terminal & Files)
-│       └── apps/
-│           ├── TerminalApp.tsx     # Emulator terminal + neofetch per distro
-│           ├── FileManagerApp.tsx  # File manager virtual + pratinjau file
-│           ├── SettingsApp.tsx     # Pengaturan wallpaper, dark/light mode, share link
-│           ├── BrowserApp.tsx      # Browser simulasi
-│           ├── TextEditorApp.tsx   # Editor catatan sederhana
-│           ├── AboutApp.tsx        # Info sistem & edukasi distro
-│           ├── GameApp.tsx         # Dispatcher mini-game per distro
-│           └── games/              # 7 mini-game eksklusif (Ubuntu, Mint, Kubuntu, Kali, Zorin, elementary, Arch)
-├── vercel.json                     # Konfigurasi deployment & SPA rewrite untuk Vercel
-└── package.json                    # Skrip & dependensi proyek
+│   ├── App.tsx                     # Root app, hash URL deep link, dynamic head & boot splash
+│   ├── types/distro.ts             # Definisi tipe TypeScript
+│   ├── store/useOSStore.ts         # Zustand global store
+│   ├── distros/                    # Data-driven registry & SVG logo 7 distro
+│   ├── home/                       # MarinerHome, MarinerTour (bubble guide), DistroInfoModal
+│   ├── shell/                      # 7 shell autentik (Ubuntu, Mint, Kubuntu, Kali, Zorin, elementary, Arch)
+│   └── core/                       # WindowManager, VFS, AppIcon, dynamic head, apps & 7 mini-games
+├── CONTRIBUTING.md                 # Panduan kontribusi & cara menambah distro baru
+├── CODE_OF_CONDUCT.md              # Kode etik komunitas open source
+├── LICENSE                         # Lisensi MIT
+└── vercel.json                     # Konfigurasi SPA rewrite & caching untuk Vercel
 ```
 
 ---
@@ -131,41 +152,41 @@ linux-interface/
 Pastikan Node.js (v18+) sudah terinstal:
 
 ```bash
-# 1. Instal dependensi
+# 1. Clone repositori
+git clone https://github.com/kiicodee/linux.git
+cd linux
+
+# 2. Instal dependensi
 npm install
 
-# 2. Jalankan server pengembangan
+# 3. Jalankan dev server
 npm run dev
 
-# 3. Build produksi (typecheck + bundle)
+# 4. Build produksi
 npm run build
-
-# 4. Pratinjau hasil build produksi
-npm run preview
 ```
 
 ---
 
 ## Deploy ke Vercel
 
-Proyek ini sudah dilengkapi dengan `vercel.json` untuk routing SPA dan caching aset statis.
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fkiicodee%2Flinux)
 
-### Opsi 1: Via GitHub + Dashboard Vercel (Disarankan)
-1. Push repositori ini ke GitHub/GitLab/Bitbucket.
-2. Buka [vercel.com/new](https://vercel.com/new) dan impor repositori.
-3. Vercel otomatis mendeteksi **Vite** (`Build Command: npm run build`, `Output Directory: dist`).
-4. Klik **Deploy**.
-
-### Opsi 2: Via Vercel CLI
+Atau jalankan via CLI:
 ```bash
-npm i -g vercel
-vercel
-# Untuk deploy produksi:
-vercel --prod
+npx vercel --prod
 ```
 
 ---
 
-## Disclaimer Merek Dagang
+## Berkontribusi
 
-Semua nama dan logo distro Linux (Ubuntu, Linux Mint, Kubuntu, Kali Linux, Zorin OS, elementary OS, Arch Linux) adalah merek dagang milik masing-masing pemegang haknya. **MarinerOS — Linux Interface Explorer** adalah proyek simulasi edukasi berbasis web dan tidak berafiliasi secara resmi dengan pemilik distro mana pun.
+Kontribusi sangat diterima! Baik menambahkan distro Linux baru (seperti Fedora, Pop!_OS, Debian, Manjaro), memperbaiki detail tampilan DE, maupun menambahkan aplikasi & mini-game baru. Silakan baca [CONTRIBUTING.md](CONTRIBUTING.md) untuk panduan lengkap.
+
+---
+
+## Lisensi & Disclaimer
+
+Dirilis di bawah lisensi **MIT** — lihat file [LICENSE](LICENSE) untuk detailnya.
+
+> **Disclaimer Merek Dagang**: Semua nama dan logo distro Linux adalah merek dagang milik masing-masing pemegang haknya. MarinerOS adalah proyek simulasi edukasi open source dan tidak berafiliasi secara resmi dengan pemilik distro mana pun.
